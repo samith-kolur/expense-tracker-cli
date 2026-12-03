@@ -1,44 +1,65 @@
-"""The four things the app can do: add, list, filter and summary.
 
-Each command should be a plain function that takes data in and gives data back.
-Keep printing out of these functions; cli.py does the printing. That makes
-them easy to test.
-"""
+def add_expense(expenses, amount, category, description, date):
+    """Add one expense and return the updated list."""
 
+    new_expense = {
+        "amount": float(amount),
+        "category": category,
+        "description": description,
+        "date": date
+    }
 
-def add_expense():
-    """TODO (Thu 3 Dec, functions): add one expense.
+    updated_expenses = expenses.copy()
+    updated_expenses.append(new_expense)
 
-    Decide on the parameters: probably the existing list of expenses plus the
-    amount, category, description and date of the new one.
-    Return the updated list (or the new Expense).
-    Later: once storage.py works, load, append, and save.
-    """
-    raise NotImplementedError("add_expense is yours to write!")
+    return updated_expenses
 
 
-def list_expenses():
-    """TODO (Thu 3 Dec, functions): return all expenses, newest first.
+def list_expenses(expenses):
+    """Return all expenses, newest first."""
 
-    Hint: `sorted(expenses, key=..., reverse=True)`.
-    """
-    raise NotImplementedError("list_expenses is yours to write!")
-
-
-def filter_expenses():
-    """TODO (Fri 4 Dec, data structures): return only the matching expenses.
-
-    Support filtering by category, and by a date range (start / end).
-    Try writing it with a for loop first, then with a list comprehension.
-    """
-    raise NotImplementedError("filter_expenses is yours to write!")
+    return sorted(
+        expenses,
+        key=lambda expense: expense["date"],
+        reverse=True
+    )
 
 
-def summarize_expenses():
-    """TODO (Fri 4 Dec, data structures): total spend per category.
+def filter_expenses(expenses, category=None, start=None, end=None):
+    """Filter expenses by category and date range."""
 
-    Return a dict like {"food": 42.5, "travel": 120.0}.
-    Hint: a plain dict works; then try `collections.defaultdict` or `Counter`.
-    Stretch: also return the overall total.
-    """
-    raise NotImplementedError("summarize_expenses is yours to write!")
+    filtered_expenses = []
+
+    for expense in expenses:
+
+        if category and expense["category"].lower() != category.lower():
+            continue
+
+        if start and expense["date"] < start:
+            continue
+
+        if end and expense["date"] > end:
+            continue
+
+        filtered_expenses.append(expense)
+
+    return filtered_expenses
+
+
+def summarize_expenses(expenses):
+    """Calculate total spending per category."""
+
+    summary = {}
+
+    for expense in expenses:
+        category = expense["category"]
+        amount = expense["amount"]
+
+        if category not in summary:
+            summary[category] = 0.0
+
+        summary[category] += amount
+
+    return summary
+
+
